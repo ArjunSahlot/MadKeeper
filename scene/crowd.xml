@@ -1,0 +1,10 @@
+<mujoco>
+  <asset>
+    <texture name="crowd" type="2d" file="crowd.png"/>
+    <material name="crowd" texture="crowd" roughness="1" metallic="0" specular="0"/>
+  </asset>
+
+  <worldbody>
+    <geom name="stands" class="visual" type="mesh" mesh="stands" material="crowd"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,37 @@
+<mujoco>
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="205" elevation="-11"/>
+    <quality shadowsize="8192" offsamples="8"/>
+    <headlight ambient="0.27 0.29 0.33" diffuse="0.12 0.13 0.14" specular="0.03 0.03 0.03"/>
+    <map haze="0.15" shadowclip="5.5"/>
+    <rgba haze="0.73 0.79 0.84 1"/>
+  </visual>
+  <custom>
+    <numeric name="filament.fallback.environment_light_intensity" data="19000"/>
+    <numeric name="filament.cg.exposure" data="-1.25"/>
+    <numeric name="filament.cg.saturation" data="1.02"/>
+    <numeric name="filament.cg.contrast" data="1.08"/>
+    <numeric name="filament.ao.enabled" data="1"/>
+    <numeric name="filament.ao.radius" data="0.35"/>
+    <numeric name="filament.ao.strength" data="0.7"/>
+    <numeric name="filament.shadows.map_size" data="4096"/>
+    <numeric name="filament.bloom.enabled" data="1"/>
+    <numeric name="filament.bloom.strength" data="0.045"/>
+  </custom>
+  <asset>
+    <texture name="sky" type="skybox" file="match_sky.png" gridsize="2 3" gridlayout="RLUDFB"/>
+    <texture name="ball" type="cube" file="match_ball.png" gridsize="2 3" gridlayout="RLUDFB"/>
+    <texture name="boards" type="2d" file="match_boards.png"/>
+    <texture name="scoreboard" type="2d" file="match_screen.png"/>
+  </asset>
+  <worldbody>
+    <light name="sun" type="directional" pos="14 -24 32" dir="-0.38 0.55 -0.74"
+           diffuse="0.99 0.94 0.86" specular="0.38 0.35 0.32" castshadow="true"/>
+    <!-- Fixed lenses hold the composition as the ball enters and leaves frame. -->
+    <camera name="near_goal_crowd" pos="4.2 1.9 1.5" xyaxes="-0.54 0.842 0 0.084 0.054 0.995" fovy="18"/>
+    <camera name="main_gantry" pos="16 -30 8.2" xyaxes="0.929 0.371 0 -0.089 0.223 0.971" fovy="15"/>
+    <camera name="goal_iso" pos="11.8 -8.4 2.25" xyaxes="0.565 0.825 0 -0.079 0.054 0.995" fovy="17"/>
+    <camera name="turf_cam" pos="8.56 -0.23 0.18" xyaxes="0.077 0.997 0 0.005 0 1" fovy="32"/>
+    <camera name="net_cam" pos="-2.42 2.40 0.74" xyaxes="-0.38 -0.925 0 -0.110 0.045 0.993" fovy="67"/>
+  </worldbody>
+</mujoco>

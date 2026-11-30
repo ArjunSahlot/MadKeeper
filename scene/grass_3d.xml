@@ -1,0 +1,31 @@
+<mujoco>
+  <default>
+    <!-- The shared plane supplies contact. These meshes supply its visible surface. -->
+    <default class="ground_surface"><geom rgba="1 1 1 0" group="5"/></default>
+  </default>
+  <asset>
+    <texture name="turf_pitch" type="2d" file="turf_pitch.png"/>
+    <texture name="turf_box" type="2d" file="turf_box.png"/>
+    <material name="turf_pitch" texture="turf_pitch" roughness="0.94" metallic="0" specular="0.06"/>
+    <material name="turf_box" texture="turf_box" roughness="0.94" metallic="0" specular="0.06"/>
+    <texture name="turf_spot" type="2d" file="turf_spot.png"/>
+    <texture name="turf_spot_normal" type="2d" file="turf_spot_normal.png"/>
+    <material name="turf_spot" roughness="0.92" metallic="0" specular="0.07">
+      <layer role="rgb" texture="turf_spot"/>
+      <layer role="normal" texture="turf_spot_normal"/>
+    </material>
+    <material name="turf_close_blades" texture="turf_spot" roughness="0.90" metallic="0" specular="0.08"/>
+    <mesh name="turf_spot" file="turf_spot.obj" inertia="shell"/>
+    <mesh name="turf_close_blades" file="turf_close_blades.msh" inertia="shell" maxhullvert="48"/>
+    <mesh name="turf_pitch" file="turf_pitch.obj" inertia="shell"/>
+    <mesh name="turf_box" file="turf_box.obj" inertia="shell"/>
+    <mesh name="turf_blades" file="turf_blades.msh" inertia="shell" maxhullvert="48"/>
+  </asset>
+  <worldbody>
+    <geom name="turf_pitch" class="visual" type="mesh" mesh="turf_pitch" material="turf_pitch"/>
+    <geom name="turf_box" class="visual" type="mesh" mesh="turf_box" material="turf_box"/>
+    <geom name="turf_spot" class="visual" type="mesh" mesh="turf_spot" material="turf_spot"/>
+    <geom name="turf_close_blades" class="visual" type="mesh" mesh="turf_close_blades" material="turf_close_blades"/>
+    <geom name="turf_blades" class="visual" type="mesh" mesh="turf_blades" material="turf_box"/>
+  </worldbody>
+</mujoco>

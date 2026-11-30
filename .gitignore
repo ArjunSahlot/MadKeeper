@@ -1,0 +1,5 @@
+__pycache__/
+logs/
+menagerie/
+stage.txt
+MUJOCO_LOG.TXT

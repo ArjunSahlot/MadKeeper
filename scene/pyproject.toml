@@ -1,0 +1,6 @@
+# the demo stadium needs MuJoCo 4 (Studio, Filament, flex nets); training pins MuJoCo 3.11 through mjlab, so it gets its own env
+[project]
+name = "madkeeper-scene"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["mujoco==4.0.1", "pillow"]
