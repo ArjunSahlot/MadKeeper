@@ -1,0 +1,35 @@
+<mujoco>
+  <asset>
+    <texture name="seats" type="2d" file="seats.png"/>
+    <texture name="supporters" type="2d" file="match_supporters.png"/>
+    <texture name="terrace_materials" type="2d" file="match_materials.png"/>
+    <texture name="supporter_banners" type="2d" file="match_banners.png"/>
+    <mesh name="people" file="match_people.msh" smoothnormal="true" maxhullvert="24" inertia="shell"/>
+    <mesh name="near_goal_fans_a" file="near_goal_fans_a.msh" smoothnormal="true" maxhullvert="24" inertia="shell"/>
+    <mesh name="near_goal_fans_b" file="near_goal_fans_b.msh" smoothnormal="true" maxhullvert="24" inertia="shell"/>
+    <mesh name="near_goal_fans_c" file="near_goal_fans_c.msh" smoothnormal="true" maxhullvert="24" inertia="shell"/>
+    <mesh name="terrace_steel" file="match_structure.obj" maxhullvert="24" inertia="shell"/>
+    <mesh name="terrace_lamps" file="match_lamps.obj" inertia="shell"/>
+    <mesh name="terrace_banners" file="match_flags.obj" inertia="shell"/>
+    <material name="seats" texture="seats" roughness="0.8" metallic="0" specular="0.1"/>
+    <material name="people" texture="supporters" roughness="0.96" metallic="0" specular="0.02"/>
+    <material name="terrace_steel" texture="terrace_materials" roughness=".78" metallic=".12"/>
+    <material name="terrace_banners" texture="supporter_banners" roughness=".94" metallic="0" specular=".02"/>
+  </asset>
+  <worldbody>
+    <geom name="stands" class="visual" type="mesh" mesh="stands" material="seats"/>
+    <geom name="people" class="visual" type="mesh" mesh="people" material="people"/>
+    <geom name="terrace_steel" class="visual" type="mesh" mesh="terrace_steel" material="terrace_steel"/>
+    <geom name="terrace_lamps" class="visual" type="mesh" mesh="terrace_lamps" material="floodlight"/>
+    <geom name="terrace_banners" class="visual" type="mesh" mesh="terrace_banners" material="terrace_banners"/>
+    <body name="near_goal_fans_a" mocap="true">
+      <geom class="visual" type="mesh" mesh="near_goal_fans_a" material="people"/>
+    </body>
+    <body name="near_goal_fans_b" mocap="true">
+      <geom class="visual" type="mesh" mesh="near_goal_fans_b" material="people"/>
+    </body>
+    <body name="near_goal_fans_c" mocap="true">
+      <geom class="visual" type="mesh" mesh="near_goal_fans_c" material="people"/>
+    </body>
+  </worldbody>
+</mujoco>

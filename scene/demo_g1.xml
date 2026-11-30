@@ -1,0 +1,17 @@
+<mujoco model="madkeeper demo_g1">
+  <include file="pitch_geometry.inc.xml"/>
+  <include file="matchday.xml"/>
+  <include file="net_rope.xml"/>
+  <include file="crowd_3d.xml"/>
+  <include file="grass_3d.xml"/>
+
+  <asset>
+    <model name="g1" file="../menagerie/unitree_g1/g1.xml"/>
+  </asset>
+
+  <worldbody>
+    <frame pos="0.3 0 0">
+      <attach model="g1" body="pelvis" prefix="keeper-"/>
+    </frame>
+  </worldbody>
+</mujoco>
